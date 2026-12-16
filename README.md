@@ -30,6 +30,7 @@ Claude Code updates fast, and auto-update means a release that breaks your workf
 | **Hallucinated details** | Strict grounding rule: "I do not have that information" instead of guessing | Same, via the recovery prompts and `REVISION_SPEC.md` |
 | **Session drift** | Project Instructions: one task per thread, Handoff Summary format for starting fresh | `REVISION_SPEC.md` as the anchor for every fresh session |
 | **Bad updates** | Not applicable (the app updates server side) | **`stable` channel** by default, **locked** mode after a rollback, step-by-step rollback guide |
+| **"Should I update yet?"** | Not applicable | **`/stable-status`** skill: checks release notes and public bug reports against what you like about your version, then says Stay put, Worth moving, or Move soon |
 
 ### Files
 
@@ -46,6 +47,8 @@ claude-hygiene/
 ├── claude-code-configs/
 │   ├── settings-stable.json          Take only well-tested releases
 │   └── settings-locked.json          Freeze your version after a rollback
+├── claude-code-skills/
+│   └── stable-status/                /stable-status: is a newer version worth it?
 ├── scripts/
 │   ├── context-monitor.sh            Live context meter (bash)
 │   └── context-monitor.ps1           Live context meter (Windows PowerShell)
@@ -133,6 +136,36 @@ npm view @anthropic-ai/claude-code time --json     # find a version from before 
 ```
 
 Then switch back to `stable` in 7 to 10 days. Full walkthrough, the traps, and an FAQ: **[docs/ROLLBACK-AND-UPDATES.md](docs/ROLLBACK-AND-UPDATES.md)**.
+
+---
+
+## Deciding when to move off a locked version: `/stable-status`
+
+Waiting a set number of days tells you a release is old. It doesn't tell you it's better for how you work. `/stable-status` checks the evidence instead:
+
+- **Release notes** for every version between yours and current stable, sorted into changes that could hurt what you like (RISK) and fixes that help it (GAIN). Notes for apps you don't use (IDE extensions, web, Desktop) are dropped.
+- **Public bug reports** on the newer version, most agreed-with first, filtered to your keep list and your platform.
+- **Security fixes**, the one thing that can justify moving early.
+- **Your keep list:** the traits you like about your current version (direct answers, follows your rules, stays on scope, and so on). Edit it in `config.json`.
+
+You get one verdict: **Stay put** (the default), **Worth moving** with the specific gains, or **Move soon** for a security fix that affects you. Ask for the side-by-side test and it runs the same short prompts on both versions with the same model and marks each PASS or FAIL.
+
+It only gives advice. It never installs, unlocks, or changes settings. The script is free (public npm and GitHub data, nothing about you is sent); Claude only reads the filtered report.
+
+**Install** (needs Python 3; the side-by-side test also needs `npx`):
+
+```bash
+# macOS / Linux / Git Bash
+mkdir -p ~/.claude/skills && cp -r claude-code-skills/stable-status ~/.claude/skills/
+```
+
+```powershell
+# Windows PowerShell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse claude-code-skills\stable-status "$HOME\.claude\skills\"
+```
+
+Open `~/.claude/skills/stable-status/config.json` and set `min_days` (default 7), `locked_since` if you locked updates, and your keep list. Restart Claude Code, then type `/stable-status`.
 
 ---
 

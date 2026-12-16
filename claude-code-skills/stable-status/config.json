@@ -1,0 +1,34 @@
+{
+  "min_days": 7,
+  "locked_version": "",
+  "locked_since": "",
+  "compare_model": "opus",
+  "max_lines_per_section": 8,
+  "platform_pattern": "",
+  "_help": "Every keyword below is a case-insensitive regular expression. Leave locked_version empty to use whatever is installed. Set locked_since (YYYY-MM-DD) to the day you locked updates. Leave platform_pattern empty to detect Windows, macOS, or Linux automatically. Edit keep_list to describe what you like about your current version.",
+  "keep_list": [
+    {
+      "trait": "Direct and concise",
+      "keywords": ["\\bconcise", "\\bverbos", "output style", "\\btone\\b", "brevity", "(shorter|longer) (replies|answers|responses)", "system prompt", "Claude is (now )?told", "\\bnarrat"]
+    },
+    {
+      "trait": "Follows my requests and rules, doesn't override them with defaults",
+      "keywords": ["CLAUDE\\.md", "\\binstructions?\\b", "\\bmemory files?\\b", "\\boverrid", "auto mode", "permission mode", "\\bhooks?\\b", "\\bignor(e|es|ed|ing)\\b", "output style"]
+    },
+    {
+      "trait": "Makes fewer mistakes",
+      "keywords": ["regression", "hallucinat", "\\bquality\\b", "accuracy", "data loss", "\\blost\\b", "\\bworse\\b"]
+    },
+    {
+      "trait": "Sticks to scope and plans",
+      "keywords": ["plan mode", "\\bscope\\b", "\\btodos?\\b", "unrequested", "unasked", "without asking", "on its own"]
+    },
+    {
+      "trait": "Quick and efficient",
+      "keywords": ["\\bfaster\\b", "\\bslow", "latency", "\\bstartup\\b", "\\bhang", "\\bfreez", "token usage", "fewer tokens", "prompt.cache"]
+    }
+  ],
+  "my_setup": ["\\bplugins?\\b", "\\bskills?\\b", "status ?line", "\\bMCP\\b", "\\bnpm\\b"],
+  "security_keywords": ["\\bsecurity\\b", "vulnerab", "CVE-", "sandbox escape", "\\bexploit", "\\binjection\\b", "sending secrets", "leak(ed|ing|s)? (secrets|tokens|credentials)"],
+  "ignore_surfaces": ["\\[VS ?Code\\]", "\\bVS ?Code\\b", "JetBrains", "Claude Code on the web", "Claude Tag", "Remote Control", "Bedrock", "Vertex", "Foundry", "\\biOS\\b", "Android", "Cowork", "claude\\.ai chats", "Desktop app"]
+}

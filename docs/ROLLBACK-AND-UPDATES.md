@@ -112,6 +112,8 @@ The fix is three steps:
 
 Put a reminder on your calendar. A forgotten lock means you silently miss every fix and security update after it.
 
+Not sure the newer version is actually better for how you work? Run `/stable-status` (see the [README](../README.md#deciding-when-to-move-off-a-locked-version-stable-status)). It checks the release notes and public bug reports against what you like about your current version and tells you to stay put or move.
+
 ---
 
 ## 5. The VS Code extension trap
